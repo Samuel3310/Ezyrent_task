@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #f0f7ff;
+  --color-primary-100: #e0f0ff;
+  --color-primary-200: #b9e0fe;
+  --color-primary-300: #7cc5fd;
+  --color-primary-400: #36a5fa;
+  --color-primary-500: #0c8aeb;
+  --color-primary-600: #0070cc;
+  --color-primary-700: #0059a5;
+  --color-primary-800: #044a86;
+  --color-primary-900: #0a3d6f;
+}
+
+@layer utilities {
+  .blob-float {
+    animation: blob-float 15s ease-in-out infinite;
+  }
+}
+
+@keyframes blob-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(20px, -20px) scale(1.05);
+  }
+  50% {
+    transform: translate(-10px, 10px) scale(0.95);
+  }
+  75% {
+    transform: translate(15px, 15px) scale(1.02);
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center font-bold rounded-xl transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transform hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-primary {
+    @apply bg-linear-to-r from-primary-600 to-primary-700 text-white shadow-md hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300;
+  }
+
+  .btn-accent {
+    @apply bg-primary-50 text-primary-600 hover:bg-primary-600 hover:text-white;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:border-primary-100;
+  }
+
+  /* Badges */
+  .badge {
+    @apply px-3 py-1 text-xs font-bold uppercase tracking-wide rounded-full shadow-sm;
+  }
+
+  .badge-glass {
+    @apply bg-white/95 backdrop-blur-sm text-primary-600;
+  }
+
+  .badge-success {
+    @apply bg-emerald-500/90 text-white;
+  }
+
+  .badge-danger {
+    @apply bg-red-500/90 text-white;
+  }
+
+  .badge-outline {
+    @apply flex items-center gap-1.5 px-3.5 py-2 bg-primary-50 text-primary-700 text-sm font-medium rounded-full border border-primary-100;
+  }
+
+  /* Icons */
+  .icon-sm {
+    @apply w-4 h-4;
+  }
+
+  .icon-md {
+    @apply w-5 h-5;
+  }
+
+  .icon-lg {
+    @apply w-8 h-8;
+  }
+
+  /* Form Elements */
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-medium text-slate-700 focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-50 transition-all placeholder:text-slate-400;
+  }
+
+  .select-field {
+    @apply w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-medium text-slate-700 focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-50 transition-all placeholder:text-slate-400 cursor-pointer appearance-none;
+  }
+
+  .label-text {
+    @apply flex items-center gap-1.5 text-xs font-bold text-slate-500 uppercase tracking-wider mb-2;
+  }
+
+  /* Typography & Layout */
+  .section-container {
+    @apply max-w-7xl mx-auto px-6 py-12;
+  }
+
+  .nav-link {
+    @apply px-4 py-2 rounded-lg font-medium text-slate-600 hover:text-primary-600 hover:bg-primary-50 transition-colors;
+  }
+
+  .price-highlight {
+    @apply text-transparent bg-clip-text bg-linear-to-r from-primary-600 to-primary-800 font-bold;
+  }
+
+  /* Loading Skeleton */
+  .skeleton {
+    @apply bg-slate-200 animate-pulse rounded;
+  }
+
+  /* Custom Range Slider */
+  input[type="range"] {
+    @apply absolute w-full h-1.5 bg-transparent appearance-none pointer-events-none z-20;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    @apply pointer-events-auto w-5 h-5 appearance-none bg-white border-[3px] border-primary-500 rounded-full cursor-pointer shadow-md transition-transform hover:scale-110;
+  }
+}
+
+/* Custom scrollbar for better aesthetics */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
